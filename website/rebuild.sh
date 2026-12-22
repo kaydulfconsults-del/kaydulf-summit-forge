@@ -8,7 +8,9 @@ old=open('app.orig.js').read(); new=open('app.js').read()
 for f in glob.glob('site2/**/*.html',recursive=True):
     s=open(f).read(); assert s.count(old)==1,f; open(f,'w').write(s.replace(old,new))
 s=open('site2/sitemap.xml').read()
-if '/handled/' not in s:
-    m=re.search(r'<url><loc>https://kaydulfconsults.com/watch/submit/</loc>.*?</url>',s,re.S); s=s.replace(m.group(0),m.group(0)+m.group(0).replace('/watch/submit/','/handled/')); open('site2/sitemap.xml','w').write(s)
+m=re.search(r'<url><loc>https://kaydulfconsults.com/watch/submit/</loc>.*?</url>',s,re.S)
+for p in ('/handled/','/insights/grow-tiktok-instagram-musician/'):
+    if p not in s: s=s.replace(m.group(0),m.group(0)+m.group(0).replace('/watch/submit/',p))
+open('site2/sitemap.xml','w').write(s)
 PY
 (node srv.js & echo $! > .pid); sleep 1; node prerender.js; kill $(cat .pid)
