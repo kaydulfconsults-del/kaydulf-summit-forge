@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0E0D0C;color:#F2EDE4;font-family:"Instrument Sans",sans-serif;position:relative}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}.big{font-family:Archivo,sans-serif;font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.88}
+.gold{color:#F0A23A}#glow{position:absolute;inset:0}
+#top{position:absolute;top:80px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;z-index:9}#top img{height:46px}#top .mono{font-size:22px;color:#F0A23A}
+.S{position:absolute;inset:0;opacity:0}
+/* hook */
+#hook .ln{position:absolute;left:70px;right:70px;font-size:150px}
+.fly{position:absolute;padding:16px 24px;border-radius:26px;background:#2A2622;font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+/* reveal */
+#rev{text-align:center}#rev .k{position:absolute;left:0;right:0;top:640px;font-size:30px;color:#F0A23A}#rev h1{position:absolute;left:0;right:0;top:740px;font-size:250px}#rev p{position:absolute;left:110px;right:110px;top:1060px;font-size:52px;font-weight:600;line-height:1.25}
+/* feature scenes */
+.ft{position:absolute;left:70px;right:70px;top:200px}.ft .n{font-size:28px;color:#F0A23A}.ft h2{font-size:104px;margin-top:14px}
+.phone{position:absolute;left:150px;top:560px;width:780px;height:1180px;border-radius:64px;background:#151311;border:3px solid #3a332b;box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden}
+.ph-h{height:120px;display:flex;align-items:center;gap:20px;padding:0 34px;background:#1E1B18;border-bottom:1px solid #2f2a24}
+.ph-h .av{width:66px;height:66px;border-radius:50%;background:#F0A23A;display:grid;place-items:center}.ph-h .av img{width:44px}
+.ph-h b{font-size:32px;display:block}.ph-h span{font-size:22px;color:#9b948a}
+.chat{position:absolute;left:0;right:0;top:120px;bottom:0;padding:30px 30px;display:flex;flex-direction:column;gap:18px;justify-content:flex-end}
+.b{max-width:80%;padding:20px 26px;border-radius:30px;font-size:31px;line-height:1.32;opacity:0;transform-origin:bottom}
+.b.me{align-self:flex-end;background:#F0A23A;color:#0E0D0C;border-bottom-right-radius:8px;font-weight:600}
+.b.bot{align-self:flex-start;background:#2A2622;border-bottom-left-radius:8px}
+.b .who{display:block;font:500 18px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#F0A23A;margin-bottom:6px}
+.b.me .who{color:#5a3a10}
+.b ul{margin:10px 0 0 0;padding-left:0;list-style:none}.b li{padding:6px 0;border-top:1px solid rgba(242,237,228,.12)}.b li i{font-style:normal;color:#F0A23A;font-family:"JetBrains Mono",monospace;font-size:22px;margin-right:12px}
+.typing{align-self:flex-start;background:#2A2622;border-radius:30px;padding:22px 26px;display:flex;gap:10px;opacity:0}.typing i{width:14px;height:14px;border-radius:50%;background:#9b948a}
+.lock{position:absolute;left:70px;right:70px;top:620px;border-radius:40px;background:#1A1714;border:3px solid #3a332b;padding:56px 60px}
+.lock .st{font-family:Archivo,sans-serif;font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:120px;line-height:.9}
+.lock .row{display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:600;padding:26px 0;border-top:1px solid #2f2a24}
+.tick{width:52px;height:52px;border-radius:50%;border:4px solid #6b645b;display:grid;place-items:center;font-size:30px;color:#0E0D0C}.tick.on{background:#F0A23A;border-color:#F0A23A}
+/* pricing */
+.pc{position:absolute;left:70px;right:70px;height:250px;border-radius:36px;background:#1A1714;border:3px solid #3a332b;padding:40px 50px;display:flex;justify-content:space-between;align-items:center}
+.pc.pop{border-color:#F0A23A;background:#211b14}.pc .nm{font:500 26px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#F0A23A}.pc .wh{font-size:34px;margin-top:10px;color:#cfc8bd}.pc .am{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;font-size:110px}
+/* cta */
+#cta .k{position:absolute;left:70px;top:560px;font-size:30px;color:#F0A23A}#cta h2{position:absolute;left:70px;right:40px;top:620px;font-size:200px}
+#cta .pill{position:absolute;left:70px;top:1180px;background:#F0A23A;color:#0E0D0C;font-weight:700;font-size:48px;padding:30px 52px;border-radius:999px}
+#cta .url{position:absolute;left:70px;top:1340px;font-size:38px;font-weight:600}#cta .by{position:absolute;left:70px;top:1430px;font-size:30px;opacity:.7}
+.note{position:absolute;left:0;right:0;top:1780px;text-align:center;font-size:22px;color:#9b948a}
+</style></head><body><div id="glow"></div>
+<div id="top"><img src="wordmark-white.png"><span class="mono">Handled</span></div>
+<div class="S" id="hook"><div class="ln big" id="h1" style="top:520px">One release.</div><div class="ln big" id="h2" style="top:700px"><span class="gold">Six</span> WhatsApp chats.</div><div class="ln big" id="h3" style="top:1020px">Nobody delivers <span class="gold">on time.</span></div><div id="flies"></div></div>
+<div class="S" id="rev"><div class="k mono">Introducing · by Kaydulf Consults</div><h1 class="big gold">Handled</h1><p>Your release, handled. A WhatsApp assistant for music managers.</p></div>
+<div class="S" id="f1"><div class="ft"><div class="n mono">01 · Release plan</div><h2 class="big">A full plan <span class="gold">in minutes.</span></h2></div><div class="phone"><div class="ph-h"><div class="av"><img src="mark-white.png" style="filter:invert(1)"></div><div><b>Handled</b><span>WhatsApp assistant</span></div></div><div class="chat" id="c1"></div></div></div>
+<div class="S" id="f2"><div class="ft"><div class="n mono">02 · Your team</div><h2 class="big">Chased <span class="gold">for you.</span></h2></div><div class="phone"><div class="ph-h"><div class="av"><img src="mark-white.png" style="filter:invert(1)"></div><div><b>Handled</b><span>Team reminders</span></div></div><div class="chat" id="c2"></div></div></div>
+<div class="S" id="f3"><div class="ft"><div class="n mono">03 · Royalties</div><h2 class="big">Protected <span class="gold">first.</span></h2></div>
+ <div class="lock"><div class="mono" style="font-size:24px;color:#9b948a">Distribution</div><div class="st" id="lst">Locked 🔒</div><div style="font-size:34px;margin:20px 0 30px;color:#cfc8bd">Until every split sheet is signed.</div>
+ <div class="row"><span>Artist</span><span class="tick" id="k1">✓</span></div><div class="row"><span>Producer</span><span class="tick" id="k2">✓</span></div><div class="row"><span>Songwriter</span><span class="tick" id="k3">✓</span></div></div></div>
+<div class="S" id="f4"><div class="ft"><div class="n mono">04 · Meta ads</div><h2 class="big">Ads from <span class="gold">the same chat.</span></h2></div><div class="phone"><div class="ph-h"><div class="av"><img src="mark-white.png" style="filter:invert(1)"></div><div><b>Handled</b><span>Ads</span></div></div><div class="chat" id="c4"></div></div><div class="note" id="exnote">Example figures for illustration</div></div>
+<div class="S" id="pr"><div class="ft"><div class="n mono">Pricing · monthly via Paystack</div><h2 class="big">Simple <span class="gold">plans.</span></h2></div>
+ <div class="pc" id="p1" style="top:600px"><div><div class="nm">Starter</div><div class="wh">1 artist</div></div><div class="am">₦15,000</div></div>
+ <div class="pc pop" id="p2" style="top:890px"><div><div class="nm">Manager</div><div class="wh">Up to 5 artists</div></div><div class="am gold">₦40,000</div></div>
+ <div class="pc" id="p3" style="top:1180px"><div><div class="nm">Label</div><div class="wh">Up to 20 artists</div></div><div class="am">₦100,000</div></div>
+ <div style="position:absolute;left:70px;right:70px;top:1480px;font-size:34px;color:#cfc8bd" id="p4">Ads: your budget + 15% Kaydulf fee. Cancel any time.</div></div>
+<div class="S" id="cta"><div class="k mono">Launching soon</div><h2 class="big">Your release, <span class="gold">handled.</span></h2><span class="pill">Join the waitlist</span><div class="url">kaydulfconsults.com/handled</div><div class="by">Handled is a product of Kaydulf Consults.</div></div>
+<script>
+const $=id=>document.getElementById(id),cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),pop=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const SC=[['hook',0,3.4],['rev',3.4,6.6],['f1',6.6,12.6],['f2',12.6,18.6],['f3',18.6,23.6],['f4',23.6,29.8],['pr',29.8,33.2],['cta',33.2,37.5]];
+const CHATS={c1:[['me','new release',7.4],['me','Single: “Midnight” · Out 9 January · Budget ₦500,000',8.3],['bot','Your 6-week rollout plan is ready ✅<ul><li><i>WK 6</i>Master, artwork, split sheets</li><li><i>WK 4</i>Pitch editors and DJs</li><li><i>WK 2</i>Teasers and pre-save</li><li><i>DAY 0</i>Release + content push</li></ul>',9.8]],
+ c2:[['bot','<span class="who">To: Designer</span>Hi Tobi, the cover art for “Midnight” is due Friday ⏰',13.4],['me','<span class="who">Designer</span>done ✅ cover-final.jpg',14.9],['bot','<span class="who">To: Videographer</span>Teaser clips due Monday. Reply “done” when sent.',16.0],['bot','Your team: 4 of 5 tasks done this week 👍',17.3]],
+ c4:[['me','🎬 teaser.mp4 · link: pre-save · Nigeria, UK · ₦50,000',24.3],['bot','Ready to launch after a quick check by the Kaydulf team. Pay securely: <b style="color:#F0A23A">Paystack link</b>',25.6],['me','Paid ✅',26.6],['bot','☀️ Good morning! Yesterday: <b>18,200</b> people reached · <b>410</b> link clicks',27.8]]};
+const TYPING=0.7;
+function chat(id,t){const box=$(id);if(!box.dataset.b){box.innerHTML=CHATS[id].map(([s,h])=>`<div class="b ${s}">${h}</div>`).join('')+'<div class="typing"><i></i><i></i><i></i></div>';box.dataset.b=1;}
+ const bs=[...box.querySelectorAll('.b')],ty=box.querySelector('.typing');let showTy=false;
+ CHATS[id].forEach(([s,h,at],i)=>{const e=ease((t-at)/0.3),b=bs[i];b.style.display=t>=at?'block':'none';b.style.opacity=e;b.style.transform=`scale(${0.85+0.15*pop((t-at)/0.35)}) translateY(${(1-e)*20}px)`;if(s==='bot'&&t>=at-TYPING&&t<at)showTy=true;});
+ box.appendChild(ty);ty.style.display=showTy?'flex':'none';ty.style.opacity=1;[...ty.children].forEach((d,i)=>d.style.opacity=0.35+0.65*Math.abs(Math.sin(t*6+i)));}
+const FL=['Designer: “tomorrow 🙏”','Where is the cover?','PR: no reply','Video editor: seen','Split sheet??','Budget?','Who has the link?','“Sending now” (3 days ago)'];
+FL.forEach((x,i)=>{const d=document.createElement('div');d.className='fly';d.textContent=x;$('flies').appendChild(d)});
+function render(t){
+ for(const [id,a,b] of SC){const e=ease((t-a)/0.35)*(1-ease((t-b+0.3)/0.3));$(id).style.opacity=(id==='cta'?ease((t-a)/0.4):e);}
+ // hook
+ [['h1',0.15],['h2',0.8],['h3',1.6]].forEach(([id,a])=>{const e=pop((t-a)/0.4);$(id).style.opacity=cl((t-a)/0.15);$(id).style.transform=`translateX(${(1-e)*-200}px)`});
+ [...$('flies').children].forEach((d,i)=>{const a=0.9+i*0.18,e=ease((t-a)/0.35);const x=[40,560,90,600,60,620,300,140][i],y=[250,340,1450,1420,1570,1540,1690,1780][i];d.style.left=x+'px';d.style.top=(y+(1-e)*60+Math.sin(t*3+i)*8)+'px';d.style.opacity=e*0.92;d.style.transform=`rotate(${[-5,4,-3,6,-6,3,-2,5][i]}deg)`});
+ // reveal
+ const r=pop((t-3.5)/0.6);document.querySelector('#rev h1').style.transform=`scale(${0.6+0.4*r})`;document.querySelector('#rev p').style.opacity=ease((t-4.2)/0.5);
+ // feature titles slide
+ for(const [id,a] of [['f1',6.6],['f2',12.6],['f3',18.6],['f4',23.6],['pr',29.8]]){const ft=document.querySelector('#'+id+' .ft');const e=ease((t-a)/0.5);ft.style.transform=`translateY(${(1-e)*50}px)`;const ph=document.querySelector('#'+id+' .phone');if(ph){const pe=ease((t-a-0.15)/0.55);ph.style.transform=`translateY(${(1-pe)*160}px)`;}}
+ chat('c1',t);chat('c2',t);chat('c4',t);
+ // lock
+ [['k1',19.6],['k2',20.4],['k3',21.3]].forEach(([id,a])=>{$(id).classList.toggle('on',t>=a);$(id).style.transform=`scale(${t>=a?pop((t-a)/0.3):1})`});
+ const un=t>=21.9;$('lst').innerHTML=un?'<span class="gold">Unlocked ✓</span>':'Locked 🔒';$('lst').style.transform=`scale(${un?pop((t-21.9)/0.35):1})`;
+ const le=ease((t-18.8)/0.5);document.querySelector('.lock').style.transform=`translateY(${(1-le)*120}px)`;
+ // pricing
+ [['p1',30.2],['p2',30.5],['p3',30.8],['p4',31.3]].forEach(([id,a])=>{const e=pop((t-a)/0.45);$(id).style.opacity=cl((t-a)/0.2);$(id).style.transform=`translateX(${(1-e)*300}px)`});
+ // cta
+ const c=ease((t-33.3)/0.5);document.querySelector('#cta h2').style.transform=`translateY(${(1-c)*60}px)`;const pl=document.querySelector('#cta .pill');pl.style.transform=`scale(${t<34?0.8+0.2*pop((t-33.6)/0.4):1+0.03*Math.sin((t-34)*5)})`;
+ ['url','by'].forEach((k,i)=>document.querySelector('#cta .'+k).style.opacity=ease((t-34.1-i*0.3)/0.5));
+ // glow
+ const hue=t<3.4?[224,98,42]:[240,162,58];$('glow').style.background=`radial-gradient(900px 800px at ${50+Math.sin(t*0.6)*14}% ${45+Math.cos(t*0.4)*8}%,rgba(${hue},.18),transparent 65%)`;
+ $('top').style.opacity=ease(t/0.5);
+}
+render(0);
+</script></body></html>

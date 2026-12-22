@@ -1,0 +1,11 @@
+# generated output — rebuilt by the scripts, not saved
+website/site2/
+website/.pid
+videos/*/fr/
+*.wav
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.local.json

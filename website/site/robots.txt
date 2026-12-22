@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /radio/
+Disallow: /booking/
+Sitemap: https://kaydulfconsults.com/sitemap.xml

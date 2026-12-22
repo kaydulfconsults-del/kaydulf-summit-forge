@@ -1,0 +1,15 @@
+const { chromium, devices } = require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const mk=async(opt)=>{const c=await b.newContext(opt);await c.addInitScript(()=>{try{localStorage.setItem('kr_seen','1');sessionStorage.setItem('kr_seen','1')}catch(e){}});
+ await c.route(/localhost:8811\/(media|mk|radio|tw|sh|favicon|wordmark|mark|lockup|share)/,async r=>{const u=new URL(r.request().url());try{const resp=await r.fetch({url:'https://kaydulfconsults.com'+u.pathname});await r.fulfill({response:resp})}catch(e){await r.abort()}});
+ await c.route(/cloudflareinsights/,r=>r.abort());return c;};
+const ph=await mk({...devices['iPhone 13']});const p=await ph.newPage();p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8811/handled/');await p.waitForTimeout(2500);await p.addStyleTag({content:'.season-bar,#seasonBar,#radio{display:none!important}'});await p.screenshot({path:'h-phone.png',fullPage:true});
+console.log('links',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('#app a.btn')].map(a=>a.textContent.trim()+' -> '+a.getAttribute('href')))));
+await p.goto('http://localhost:8811/');await p.waitForTimeout(2500);const pr=await p.$('.hd-promo');await pr.scrollIntoViewIfNeeded();await p.waitForTimeout(400);await pr.screenshot({path:'h-home.png'});
+await p.click('.hd-promo a');await p.waitForTimeout(1500);console.log('home promo goes to',await p.evaluate(()=>location.pathname+' | '+document.title));
+await p.goto('http://localhost:8811/insights/release-rollout-checklist/');await p.waitForTimeout(2000);const n=await p.$('.hd-promo');await n.scrollIntoViewIfNeeded();await n.screenshot({path:'h-note.png'});
+await p.goto('http://localhost:8811/insights/single-rollout/');await p.waitForTimeout(1500);console.log('single-rollout has promo',!!(await p.$('.hd-promo')));
+await p.goto('http://localhost:8811/insights/spotify-editorial-playlist-pitch/');await p.waitForTimeout(1500);console.log('other post has promo (should be false)',!!(await p.$('.hd-promo')));
+const dk=await mk({viewport:{width:1366,height:860}});const d=await dk.newPage();d.on('pageerror',e=>errs.push(e.message));await d.goto('http://localhost:8811/handled/');await d.waitForTimeout(2500);await d.addStyleTag({content:'.season-bar,#seasonBar,#radio{display:none!important}'});await d.screenshot({path:'h-desk.png',fullPage:true});
+console.log('ERRS',errs);await b.close();})();

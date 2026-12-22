@@ -1,0 +1,14 @@
+const { chromium, devices } = require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});await c.addInitScript(()=>{try{localStorage.setItem('kr_seen','1');sessionStorage.setItem('kr_seen','1')}catch(e){}});
+await c.route(/localhost:8811\/(media|mk|radio|tw|sh|favicon|wordmark|mark|lockup|share)/,async r=>{const u=new URL(r.request().url());try{const resp=await r.fetch({url:'https://kaydulfconsults.com'+u.pathname});await r.fulfill({response:resp})}catch(e){await r.abort()}});
+let posted='';await c.route('**/api/waitlist',r=>{posted=r.request().postData();r.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"id":"HW-TEST-123"}'})});await c.route(/web3forms|cloudflareinsights/,r=>r.fulfill({status:200,body:'{}'}));
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8811/handled/');await p.waitForTimeout(2500);await p.addStyleTag({content:'.season-bar,#seasonBar,#radio{display:none!important}'});
+console.log('buttons',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('#app a.btn')].map(a=>a.textContent.trim()+' -> '+a.getAttribute('href')+(a.dataset.plan?' ['+a.dataset.plan+']':'')))));
+console.log('placeholder links anywhere on page:',await p.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>/HANDLED-/.test(a.href)).length));
+await p.screenshot({path:'w-top.png'});
+await p.click('a[data-plan="label"]');await p.waitForTimeout(1200);console.log('after Label click: plan=',await p.evaluate(()=>document.getElementById('w-plan').value),'form visible:',await p.evaluate(()=>{const r=document.getElementById('hdwForm').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}));
+await p.click('#hdwForm button[type=submit]');await p.waitForTimeout(300);console.log('empty errors',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('#hdwForm .field.err .errmsg')].map(e=>e.textContent))));
+const f=await p.$('#hdwCard');await f.screenshot({path:'w-form.png'});
+await p.fill('#w-name','Test Manager');await p.fill('#w-email','test@example.com');await p.selectOption('#w-role','Artist manager');await p.click('#hdwForm button[type=submit]');await p.waitForTimeout(1500);
+console.log('posted plan=label:',/name="plan"\r\n\r\nlabel/.test(posted));console.log('done:',await p.evaluate(()=>document.getElementById('hdwCard').innerText.slice(0,160)));
+await (await p.$('#hdwCard')).screenshot({path:'w-done.png'});console.log('ERRS',errs);await b.close();})();
